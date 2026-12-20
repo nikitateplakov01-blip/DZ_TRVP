@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Порт · Распределение рейсов</title>
+  <script>
+    // Применяем тему до отрисовки, чтобы не было «вспышки» неверной темы.
+    (function () {
+      var t = 'light';
+      try { t = localStorage.getItem('theme') || 'light'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- Экран входа -->
+  <div id="login-screen" class="login-screen hidden">
+    <div class="login-card">
+      <h1>Порт</h1>
+      <p class="login-sub">Вход для администратора</p>
+      <form id="login-form">
+        <div class="field">
+          <label for="login-username">Логин</label>
+          <input id="login-username" name="username" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="login-password">Пароль</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+        </div>
+        <p id="login-error" class="login-error"></p>
+        <button type="submit" class="btn btn-primary btn-block">Войти</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Основное приложение -->
+  <div id="app-shell" class="hidden">
+    <header class="app-header">
+      <div class="header-inner">
+        <div>
+          <h1>Порт</h1>
+          <p class="subtitle">Личный кабинет администратора — распределение автомобилей и грузов по рейсам</p>
+        </div>
+        <div class="header-user">
+          <img id="header-avatar" class="avatar avatar-sm hidden" alt="" />
+          <span id="current-user" class="user-name"></span>
+          <button id="theme-toggle" class="btn btn-light theme-toggle" title="Переключить тему" aria-label="Переключить тему">🌙</button>
+          <button id="logout-btn" class="btn btn-light">Выйти</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-view="voyages">Рейсы</button>
+      <button class="tab" data-view="destinations">Пункты назначения</button>
+      <button class="tab" data-view="ferries">Паромы</button>
+      <button class="tab" data-view="profile">Профиль</button>
+    </nav>
+
+    <main id="app" class="container">
+      <p class="loading">Загрузка…</p>
+    </main>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title"></h2>
+        <button id="modal-close" class="icon-btn" title="Закрыть" aria-label="Закрыть">×</button>
+      </div>
+      <form id="modal-form" class="modal-body"></form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
